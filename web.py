@@ -135,7 +135,15 @@ def signup():
             conn.execute("INSERT INTO users (username, password) VALUES (?, ?)", (request.form["username"], generate_password_hash(request.form["password"])))
             conn.commit()
             return redirect("/")
-        except: return "Error: User exists."
+        except:
+    return render_template_string(BASE_UI + """
+    <div class="container">
+        <div class="note-card" style="margin-top:50px; text-align:center;">
+            <h3 style="color:red;">Username already exists ⚠️</h3>
+            <a href="/signup" style="color:#2563eb; font-weight:700;">Try again</a>
+        </div>
+    </div>
+    """ + FOOTER_SCRIPTS)
     return render_template_string(BASE_UI + """<div class="container"><div class="note-card" style="margin-top:50px;"><h2>Create Account</h2><form method="POST"><input name="username" placeholder="Username"><input type="password" name="password" placeholder="Password"><button class="btn-submit">Register Now</button></form></div></div>""" + FOOTER_SCRIPTS)
 
 @app.route("/login", methods=["POST"])
