@@ -49,10 +49,15 @@ Feature availability and behaviour should be verified against the current routes
 
 Use the local address printed by Flask. If the file does not expose a development entry point in the current branch, follow the entry-point configuration in `Procfile`.
 
+## Release and privacy gate
+
+**Do not publish a release or deploy this repository with its current tracked data until it has been reviewed.** Multiple SQLite database files and files under `uploads/` are committed to the repository. Their contents have not yet been verified as synthetic/demo-only. Check every database row and uploaded document for student records, credentials, contact details, or private material.
+
+The `.gitignore` rules prevent future untracked local data from being added, but they do not remove files already tracked by Git or erase them from history. If any committed file contains private data, remove it from the repository in a reviewed change and assess whether Git history cleanup and credential rotation are required. Keep any needed local data backed up outside the repository first.
+
 ## Important security and deployment notes
 
 - **Do not deploy with a default or hard-coded Flask secret.** The current source contains a fallback secret; production deployments must set a strong `SECRET_KEY` through environment configuration.
-- Review the database files committed in the repository before deployment. Do not publish real student records, passwords, or private uploads.
 - Add upload size limits, stricter file validation, CSRF protection, rate limiting, and a production server before public deployment.
 - Keep uploaded files and SQLite databases backed up and outside publicly served paths where appropriate.
 - Use HTTPS and review access-control rules before handling real user data.
